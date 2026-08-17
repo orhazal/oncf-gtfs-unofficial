@@ -186,11 +186,22 @@ Station coordinates came from three sources, in decreasing order of trust:
    One roadside coach halt (Tichka, on the N1 in the Dakhla region) could not
    be verified anywhere and is interpolated between its timing neighbours, flagged here in the interest of honesty.
 
+## Validation
+
+The full [MobilityData canonical validator](https://github.com/MobilityData/gtfs-validator)
+report ships in this repo: **[report.htm](report.htm)** (validator 8.0.1).
+Result: **0 errors**, 131 warnings, 314 infos, and every remaining notice is
+explained rather than accidental:
+
+| notice | count | why it is expected |
+|---|---|---|
+| `unexpected_enum_value` | 64 | extended route types (101/102/109/202); the validator only knows the basic enum |
+| `fast_travel_between_consecutive_stops` / `_far_stops` | 34 + 33 | Al Boraq legitimately runs ~250 km/h; the validator applies its "unknown type" 200 km/h threshold because of the extended types above |
+| `service_extends_far_in_the_future` (info) | 314 | the deliberate 2-year validity window of this POC |
+
 ## Try it
 
-The feed validates with **0 errors** on the [MobilityData canonical
-validator](https://github.com/MobilityData/gtfs-validator) and is directly
-usable in:
+The feed is directly usable in:
 
 - **[MOTIS](https://github.com/motis-project/motis)**: drop the zip in your
   data directory and point `config.yml` at it.
