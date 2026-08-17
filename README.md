@@ -14,10 +14,10 @@ make an official one happen.
 |---|---|
 | Agencies | ONCF (RICS `0093`) · Supratours (`SUPRATOURS`) |
 | Routes | 48 (bidirectional, `direction_id` set) |
-| Trips | 357 / day pattern |
+| Trips | 354 / day pattern |
 | Stops | 217 (73 stations, 119 platforms, 25 entrances) |
-| Stop times | 2,878 |
-| Shapes | 71 (all rail trips) |
+| Stop times | 2,912 |
+| Shapes | 72 (all rail trips) |
 | Fares | TNR network, Fares v2 (59 products, 584 OD rules) |
 | Validity | ~2 years from generation date |
 
